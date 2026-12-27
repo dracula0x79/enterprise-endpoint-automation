@@ -1,43 +1,64 @@
-# Office 2024 Deployment (ODT)
+# Office 2024 Deployment & Remediation (ODT)
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/fcff3443-ad3f-417a-8339-a80d96ceb8b1" />
-
+<img width="1536" height="1024" alt="Office Deployment" src="https://github.com/user-attachments/assets/fcff3443-ad3f-417a-8339-a80d96ceb8b1" />
 
 ## Problem
-Deploying large Office sources over the network is fragile and hard to verify.
+Reinstalling Office across enterprise endpoints can be disrupted by network failures, running applications, and unsaved user work.
 
-## How it works
+## How It Works
+
 ```mermaid
 flowchart TD
-A([Start]) --> B{Product already installed?}
-B -- Yes --> Z([AlreadyInstalled])
-B -- No --> C{Disk space and source OK?}
-C -- No --> F([Failed])
-C -- Yes --> D[Copy to protected staging]
-D --> E{setup.exe signed by Microsoft?}
-E -- No --> F
-E -- Yes --> G[Generate XML and run ODT]
-G --> H{Verified in registry?}
-H -- Yes --> I([Installed])
-H -- No --> F
+    A([Start]) --> B[Copy Office source locally using Robocopy]
+    B --> C{Copy successful?}
+    C -- No --> F([Failed])
+    C -- Yes --> D{Office apps running?}
+    D -- Yes --> E[Warn user and attempt auto-save]
+    D -- No --> G{Office installed?}
+    E --> H[Graceful close, then force if needed]
+    H --> G
+    G -- Yes --> I[Uninstall Office and clean cache]
+    G -- No --> J[Install Office via ODT]
+    I --> J
+    J --> K{Exit code = 0?}
+    K -- Yes --> L([Success])
+    K -- No --> F
+    L --> M[Clean staging]
+    F --> M
 ```
 
-## Nexthink setup
+## Nexthink Setup
+
 | Setting | Value |
 |---|---|
 | Context | Local System |
-| Parameters | SourcePath, Product, Edition |
-| Output | Status (String) |
+| Parameters | OfficeSharePath, LocalStagingRoot, WarningSeconds |
+| Output | PowerShell result object (no native Nexthink SDK output) |
 
+## Design Decisions
 
-## Design decisions
-- One script covers Office, Visio and Project.
-- Local staging avoids failures caused by network drops.
-- Activation (KMS or MAK) is handled outside the script; no keys are stored here.
+- **Robocopy:** Local staging with network retry and resume support.
+- **User Warning:** WPF popup or `msg.exe` notification (default 120s).
+- **Application Handling:** Best-effort auto-save, graceful close, then forced termination if required.
+- **Reinstallation:** Detect existing Office, uninstall, clean cache, and reinstall using ODT.
+- **Logging:** Record execution details and errors.
+- **Activation:** Managed separately; no product keys stored.
 
 ## Logs
-- Location: `C:\Windows\Temp\EA-Office.log`.
-- Use: see the result and any error on the device when a Remote Action fails.
+
+- Main: `C:\Temp\Office_Reinstall_<timestamp>.log`
+- Robocopy: `C:\Temp\Robocopy_OfficeStage_<timestamp>.log`
+
+## Limitations
+
+- Auto-save is unreliable when running as SYSTEM.
+- Forced application closure may cause unsaved data loss.
+- Uninstall configuration may remove multiple Office products.
+- No file hash verification, rollback, or post-install health check.
+- Staging permissions are not explicitly hardened.
 
 ## Testing
-Not yet tested. Record OS version, PowerShell version, scenario and result here.
+
+**Lab version. Not yet production-tested.**
+
+Test network failures, running applications, existing Office installations, and installation results before deployment.
