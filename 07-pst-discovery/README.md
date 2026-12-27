@@ -1,5 +1,7 @@
 # PST File Discovery
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/0f3a8c2f-41bc-43c1-8754-275c4a89c76b" />
+
 ## Problem
 Local PST files are a backup and data-governance risk.
 
