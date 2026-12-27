@@ -1,5 +1,8 @@
 # WebView2 Detection and Repair
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/6f73f202-c5a5-4915-98d0-fcd69c111117" />
+
+
 ## Problem
 Apps such as Microsoft Teams can fail when WebView2 is registered but its files are missing.
 
