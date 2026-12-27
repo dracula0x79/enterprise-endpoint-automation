@@ -1,5 +1,8 @@
 # Endpoint Health Remediation
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/c0f7ceef-3f71-45b4-8b52-ff604d7663dc" />
+
+
 ## Problem
 Slow or unstable devices often have large temp folders or a damaged Windows image.
 
