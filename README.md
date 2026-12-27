@@ -1,8 +1,6 @@
-# Enterprise Endpoint Engineering & Automation
+# Enterprise Endpoint Automation
 
-**PowerShell | Nexthink | Windows Endpoint Management | Software Deployment | Remediation**
-
-A technical portfolio of Windows endpoint automation examples, designed as Nexthink Remote Actions.
+PowerShell examples for Windows endpoint management, designed as Nexthink Remote Actions.
 
 ## About
 
@@ -11,40 +9,35 @@ I have professional experience building and using endpoint automation in enterpr
 The code here is a set of generic portfolio versions, written separately from production work. It contains no employer source code, configuration or data.
 
 ## Projects
-
-| # | Project | Focus |
+| # | Project | Shows |
 |---|---|---|
-| 01 | [Office 2024 Deployment](01-office-odt-deployment) | ODT, local staging, installation validation |
-| 02 | [WebView2 Detection & Repair](02-webview2-health) | Troubleshooting and targeted remediation |
-| 03 | [Endpoint Health](03-endpoint-health) | Temp cleanup, DISM, SFC |
-| 04 | [Restart Management](04-restart-management) | Uptime detection and user prompt |
-| 05 | [Application Upgrade](05-application-upgrade) | MSI/EXE upgrades for VPN and workspace clients |
-| 06 | [Splunk Forwarder](06-splunk-forwarder) | Silent agent installation (lab example) |
-| 07 | [PST Discovery](07-pst-discovery) | Report-only file inventory |
+| 01 | [Office 2024 deployment](01-office-odt-deployment) | ODT, staging, signature and result validation |
+| 02 | [WebView2 detect and repair](02-webview2-health) | Troubleshooting and targeted remediation |
+| 03 | [Endpoint health](03-endpoint-health) | Conditional DISM, SFC and cleanup |
+| 04 | [Restart management](04-restart-management) | SYSTEM vs. user context, user experience |
+| 05 | [Application upgrade](05-application-upgrade) | MSI and EXE lifecycle (VPN, workspace clients) |
+| 06 | [Splunk forwarder](06-splunk-forwarder) | Silent agent onboarding |
+| 07 | [PST discovery](07-pst-discovery) | Inventory with privacy in mind |
 
-## How It Works
-
+## Common design
 ```mermaid
 flowchart LR
 N[Nexthink Remote Action] --> S[PowerShell on the endpoint]
-S --> P[Pre-checks]
+S --> P{Pre-checks}
 P --> A[Action]
 A --> V[Verification]
 V --> O[Outputs to Nexthink]
 S --> L[Local log]
 ```
 
-## Engineering Principles
-
-- **Reliability:** Check prerequisites and results.
-- **Safety:** Change only what is needed.
-- **Security:** Verify installer signatures and keep credentials out of scripts.
-- **Observability:** Clear outputs and local logs.
+## Usage
+- Windows PowerShell 5.1, elevated unless the project says otherwise.
+- Scripts that change the system through staging or repair support `-WhatIf`.
+- Outside Nexthink, results print to the console.
+- In Nexthink, declare the parameters and String outputs listed in each README, and sign scripts with your own certificate.
 
 ## Status
-
 These are lab versions and have not yet been tested. Each project README has its own testing notes.
 
 ## Disclaimer
-
-This is an independent portfolio, not affiliated with or endorsed by any employer or software vendor. All trademarks belong to their respective owners. Use at your own risk.
+Not affiliated with or endorsed by any employer or vendor. All trademarks belong to their owners. Use at your own risk.

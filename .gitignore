@@ -1,0 +1,8 @@
+*.log
+*.zip
+*.msi
+*.exe
+*.pfx
+*.cer
+*.reg
+private/

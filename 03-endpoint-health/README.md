@@ -1,0 +1,32 @@
+# Endpoint Health Remediation
+
+## Problem
+Slow or unstable devices often have large temp folders or a damaged Windows image.
+
+## How it works
+```mermaid
+flowchart TD
+A([Start]) --> B{Windows Temp over threshold?}
+B -- Yes --> C[Delete files older than N days]
+B -- No --> D[DISM ScanHealth]
+C --> D
+D --> E{Repairable?}
+E -- Yes --> F[RestoreHealth then SFC]
+E -- No --> G([Report])
+F --> G
+```
+
+## Nexthink setup
+| Setting | Value |
+|---|---|
+| Context | Local System |
+| Parameters | TempThresholdMB, OlderThanDays |
+| Outputs | TempSizeMB, FilesRemoved, ImageHealth (String) |
+
+## Design decisions
+- Acts only when a problem is detected.
+- Supports -WhatIf for a dry run.
+- A scan can take many minutes; set the Remote Action timeout accordingly.
+
+## Testing
+Not yet tested. Record OS version, PowerShell version, scenario and result here.

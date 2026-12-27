@@ -1,0 +1,39 @@
+# Application Upgrade from a File Share
+
+## Problem
+VPN and workspace clients need in-place upgrades without user interaction.
+
+## How it works
+```mermaid
+flowchart TD
+A([Start]) --> B{Installed and older than target?}
+B -- No --> Z([Skip])
+B -- Yes --> C[Copy to protected staging]
+C --> D{Signature and publisher valid?}
+D -- No --> F([Failed])
+D -- Yes --> E[Silent MSI or EXE install]
+E --> G{Exit code and version OK?}
+G -- Yes --> H([Upgraded])
+G -- No --> F
+```
+
+## Nexthink setup
+| Setting | Value |
+|---|---|
+| Context | Local System |
+| Parameters | InstallerPath, DisplayName, TargetVersion, Publisher, ExeArguments |
+| Output | Status (String) |
+
+## Scripts
+- `Update-GlobalProtect.ps1`: MSI upgrade.
+- `Update-CitrixWorkspace.ps1`: full EXE installer.
+- `Update-ApplicationFromShare.ps1`: generic version for other applications.
+
+## Design decisions
+- Examples: GlobalProtect (MSI), Citrix Workspace full installer (EXE).
+- Confirm silent switches in the vendor documentation for your version.
+- A VPN upgrade can disconnect remote users; pilot first and tell users.
+- The computer account needs read access to the share.
+
+## Testing
+Not yet tested. Record OS version, PowerShell version, scenario and result here.
