@@ -1,5 +1,7 @@
 # Enterprise Endpoint Automation
 
+![Endpoint Automation](docs/banner.svg)
+
 PowerShell examples for Windows endpoint management, designed as Nexthink Remote Actions.
 
 ## About
