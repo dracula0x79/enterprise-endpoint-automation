@@ -21,25 +21,8 @@ The code here is a set of generic portfolio versions, written separately from pr
 | 06 | [Splunk forwarder](06-splunk-forwarder) | Silent agent onboarding |
 | 07 | [PST discovery](07-pst-discovery) | Inventory with privacy in mind |
 
-## Common design
 ## Architecture (Nexthink V6)
-```mermaid
-flowchart TD
-F["Finder: manual trigger"] --> E["Engine"]
-I["Scheduled trigger based on an investigation"] --> E
-E -->|"Remote Action + parameters"| C["Collector on the endpoint"]
-C --> P{"Execution policy allows the script?"}
-P -->|No| X["Error in execution status"]
-P -->|Yes| S["PowerShell: Local System or interactive user"]
-S --> K["Pre-checks, action, verification"]
-K --> L["Local log"]
-K --> O["Outputs via nxtremoteactions.dll"]
-O --> R["Collector returns results"]
-X --> R
-R --> E2["Engine stores results"]
-E2 --> F2["Finder: results"]
-E2 --> W["Portal: dashboards"]
-```
+![Remote Action flow](docs/architecture.svg)
 
 ## Usage
 - Windows PowerShell 5.1, elevated unless the project says otherwise.
