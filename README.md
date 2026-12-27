@@ -22,14 +22,23 @@ The code here is a set of generic portfolio versions, written separately from pr
 | 07 | [PST discovery](07-pst-discovery) | Inventory with privacy in mind |
 
 ## Common design
+## Architecture (Nexthink V6)
 ```mermaid
-flowchart LR
-N[Nexthink Remote Action] --> S[PowerShell on the endpoint]
-S --> P{Pre-checks}
-P --> A[Action]
-A --> V[Verification]
-V --> O[Outputs to Nexthink]
-S --> L[Local log]
+flowchart TD
+F["Finder: manual trigger"] --> E["Engine"]
+I["Scheduled trigger based on an investigation"] --> E
+E -->|"Remote Action + parameters"| C["Collector on the endpoint"]
+C --> P{"Execution policy allows the script?"}
+P -->|No| X["Error in execution status"]
+P -->|Yes| S["PowerShell: Local System or interactive user"]
+S --> K["Pre-checks, action, verification"]
+K --> L["Local log"]
+K --> O["Outputs via nxtremoteactions.dll"]
+O --> R["Collector returns results"]
+X --> R
+R --> E2["Engine stores results"]
+E2 --> F2["Finder: results"]
+E2 --> W["Portal: dashboards"]
 ```
 
 ## Usage
