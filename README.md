@@ -22,9 +22,30 @@ The code here is a set of generic portfolio versions, written separately from pr
 | 07 | [PST discovery](07-pst-discovery) | Inventory with privacy in mind |
 
 ## Architecture (Nexthink V6)
-![Remote Action flow](docs/architecture.svg)
 
-See the full [engineering process](PROCESS.md).
+### Servers and applications
+![Infrastructure](docs/1-infrastructure.svg)
+
+### Remote Action flow
+![Flow](docs/architecture.svg)
+
+## Engineering Process
+
+Illustrations use a generic example. They are not screenshots of any production system.
+
+![Lifecycle](docs/0-lifecycle.svg)
+
+### 1. Develop and test
+![Authoring](docs/2-authoring.svg)
+
+### 2. Sign
+![Signing](docs/3-signing.svg)
+
+### 3 and 4. Import and configure
+![Finder](docs/4-finder.svg)
+
+### 5 and 6. Pilot and run
+Run on a few test devices, check outputs, execution status and the local log, then widen the target group gradually.
 
 ## Usage
 - Windows PowerShell 5.1, elevated unless the project says otherwise.
