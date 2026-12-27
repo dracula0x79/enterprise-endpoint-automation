@@ -1,5 +1,8 @@
 # Office 2024 Deployment (ODT)
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/fcff3443-ad3f-417a-8339-a80d96ceb8b1" />
+
+
 ## Problem
 Deploying large Office sources over the network is fragile and hard to verify.
 
@@ -25,6 +28,7 @@ H -- No --> F
 | Context | Local System |
 | Parameters | SourcePath, Product, Edition |
 | Output | Status (String) |
+
 
 ## Design decisions
 - One script covers Office, Visio and Project.
