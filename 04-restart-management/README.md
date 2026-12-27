@@ -1,5 +1,8 @@
 # Uptime and Restart Management
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/021ce76c-8b8b-4e7a-8a35-43428d4fc418" />
+
+
 ## Problem
 Long-running devices miss updates, but forced restarts lose user work.
 
