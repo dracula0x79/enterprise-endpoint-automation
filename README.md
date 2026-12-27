@@ -6,9 +6,18 @@ PowerShell examples for Windows endpoint management, designed as Nexthink Remote
 
 ## About
 
-I have professional experience building and using endpoint automation in enterprise environments, including software deployment, application upgrades, remediation and user notifications.
+This repository is a personal technical portfolio showcasing PowerShell-based endpoint management and automation examples.
 
-The code here is a set of generic portfolio versions, written separately from production work. It contains no employer source code, configuration or data.
+The scripts and documentation presented here are **independently developed portfolio samples**, inspired by common enterprise IT scenarios and practical engineering concepts.
+
+**Important clarification:**
+- None of the scripts published here are copies of production scripts used at my current or previous workplaces.
+- All examples are independently written and maintained for portfolio and educational purposes.
+- No employer-owned source code, proprietary configurations, internal documentation, credentials, or organizational data are included.
+- These examples may serve as references or starting points for similar implementations, but should be reviewed, adapted, and tested in the target environment before use.
+- This repository does not represent or disclose the internal infrastructure, processes, or security practices of any employer.
+
+The professional experience described in this portfolio reflects my own work experience, while the code published here consists of separate, generic implementations.
 
 ## Projects
 | # | Project | Shows |
@@ -53,8 +62,4 @@ Run on a few test devices, check outputs, execution status and the local log, th
 - Outside Nexthink, results print to the console.
 - In Nexthink, declare the parameters and String outputs listed in each README, and sign scripts with your own certificate.
 
-## Status
-These are lab versions and have not yet been tested. Each project README has its own testing notes.
 
-## Disclaimer
-Not affiliated with or endorsed by any employer or vendor. All trademarks belong to their owners. Use at your own risk.
