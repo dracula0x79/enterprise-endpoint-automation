@@ -1,5 +1,8 @@
 # Application Upgrade from a File Share
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/a76e510b-b18e-47df-bfa4-0ed70563943e" />
+
+
 ## Problem
 VPN and workspace clients need in-place upgrades without user interaction.
 
