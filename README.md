@@ -1,2 +1,2 @@
 # enterprise-endpoint-automation
-A collection of PowerShell-based endpoint management, software deployment, and remediation automation projects.
+PowerShell automation for enterprise endpoint management, Nexthink Remote Actions, software deployment, and remediation.
