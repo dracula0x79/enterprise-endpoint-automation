@@ -20,6 +20,7 @@ function Write-Log([string]$Text) {
 
 # Sends a Nexthink output, or prints it when tested outside Nexthink.
 function Write-Result([string]$Name, [string]$Value) {
+    Write-Log "RESULT $Name=$Value"
     if ($env:NEXTHINK) { [Nxt]::WriteOutputString($Name, $Value) }
     else { Write-Output "$Name=$Value" }
 }

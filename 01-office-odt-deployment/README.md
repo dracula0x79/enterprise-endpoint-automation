@@ -31,5 +31,9 @@ H -- No --> F
 - Local staging avoids failures caused by network drops.
 - Activation (KMS or MAK) is handled outside the script; no keys are stored here.
 
+## Logs
+- Location: `C:\Windows\Temp\EA-Office.log`.
+- Use: see the result and any error on the device when a Remote Action fails.
+
 ## Testing
 Not yet tested. Record OS version, PowerShell version, scenario and result here.

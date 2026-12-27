@@ -22,5 +22,9 @@ C --> E[Keep paths in the local log]
 - Report only; nothing is moved or deleted.
 - File paths are not sent off the device.
 
+## Logs
+- Location: `C:\Windows\Temp\EA-Pst.log`.
+- Use: see the result and any error on the device when a Remote Action fails.
+
 ## Testing
 Not yet tested. Record OS version, PowerShell version, scenario and result here.

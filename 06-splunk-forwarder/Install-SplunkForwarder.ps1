@@ -1,17 +1,19 @@
 <#
 .SYNOPSIS
-    Silent install of Splunk Universal Forwarder pointing to a deployment server.
+    Install Splunk Universal Forwarder using a batch file supplied by the security team.
 .NOTES
     Nexthink execution context: Local System
     Status: lab version. Test on a non-production device first.
 .EXAMPLE
-    .\Install-SplunkForwarder.ps1 -MsiPath \\fileserver.example\Apps\splunkforwarder.msi -DeploymentServer splunk.example.com:8089 -WhatIf
+    .\Install-SplunkForwarder.ps1 -PackagePath \\fileserver.example\Apps\Splunk -BatchSha256 <hash> -WhatIf
 #>
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [Parameter(Mandatory)][string]$MsiPath,
-    [Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9.-]+:\d{1,5}$')][string]$DeploymentServer
+    [Parameter(Mandatory)][string]$PackagePath,   # folder with the batch file and MSI
+    [Parameter(Mandatory)][ValidatePattern('^[A-Fa-f0-9]{64}$')][string]$BatchSha256,
+    [string]$BatchName = 'install.bat',
+    [int]$TimeoutMinutes = 20
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,6 +28,7 @@ function Write-Log([string]$Text) {
 
 # Sends a Nexthink output, or prints it when tested outside Nexthink.
 function Write-Result([string]$Name, [string]$Value) {
+    Write-Log "RESULT $Name=$Value"
     if ($env:NEXTHINK) { [Nxt]::WriteOutputString($Name, $Value) }
     else { Write-Output "$Name=$Value" }
 }
@@ -56,15 +59,17 @@ try {
     if (-not $PSCmdlet.ShouldProcess($env:COMPUTERNAME, 'Install Splunk Universal Forwarder')) { exit 0 }
 
     $stage = New-SecureStage
-    $local = Join-Path $stage 'splunkforwarder.msi'
-    Copy-Item -Path $MsiPath -Destination $local
-    Assert-Signature $local 'Splunk'
+    Copy-Item -Path (Join-Path $PackagePath '*') -Destination $stage -Recurse
+    $batch = Join-Path $stage $BatchName
+    # Batch files cannot carry an Authenticode signature, so pin the approved hash.
+    if ((Get-FileHash -Path $batch -Algorithm SHA256).Hash -ne $BatchSha256) { throw 'Batch file hash does not match the approved version.' }
+    Get-ChildItem -Path $stage -Filter *.msi -Recurse | ForEach-Object { Assert-Signature $_.FullName 'Splunk' }
 
-    # GENRANDOMPASSWORD avoids hard-coding a password in the script.
-    $msiArgs = "/i `"$local`" AGREETOLICENSE=Yes DEPLOYMENT_SERVER=`"$DeploymentServer`" " +
-               "SPLUNKUSERNAME=localadmin GENRANDOMPASSWORD=1 /qn /norestart"
-    $p = Start-Process msiexec.exe -ArgumentList $msiArgs -Wait -PassThru
-    if (@(0, 3010) -notcontains $p.ExitCode) { throw "msiexec exit code $($p.ExitCode)." }
+    $out = Join-Path $env:windir 'Temp\EA-Splunk-batch.log'
+    $p = Start-Process cmd.exe -ArgumentList "/c `"`"$batch`" > `"$out`" 2>&1`"" -WorkingDirectory $stage -PassThru
+    $null = $p.Handle
+    if (-not $p.WaitForExit($TimeoutMinutes * 60000)) { $stage = $null; throw 'Batch file timed out.' }
+    if (@(0, 3010) -notcontains $p.ExitCode) { throw "Batch exit code $($p.ExitCode)." }
 
     $svc = Get-Service -Name SplunkForwarder
     $svc.WaitForStatus('Running', [timespan]::FromMinutes(2))

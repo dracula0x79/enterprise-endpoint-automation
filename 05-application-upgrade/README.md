@@ -35,5 +35,9 @@ G -- No --> F
 - A VPN upgrade can disconnect remote users; pilot first and tell users.
 - The computer account needs read access to the share.
 
+## Logs
+- Location: `C:\Windows\Temp\EA-AppUpgrade.log`, `C:\Windows\Temp\EA-Update-GlobalProtect.log`, `C:\Windows\Temp\EA-Update-CitrixWorkspace.log`.
+- Use: see the result and any error on the device when a Remote Action fails.
+
 ## Testing
 Not yet tested. Record OS version, PowerShell version, scenario and result here.

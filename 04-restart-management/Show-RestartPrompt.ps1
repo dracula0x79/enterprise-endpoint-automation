@@ -14,6 +14,7 @@ $ErrorActionPreference = 'Stop'
 $LogFile = Join-Path $env:TEMP 'EA-RestartPrompt.log'
 if ($env:NEXTHINK) { Add-Type -Path (Join-Path $env:NEXTHINK 'RemoteActions\nxtremoteactions.dll') }
 function Write-Result([string]$Name, [string]$Value) {
+    Add-Content -Path $LogFile -Value ('{0:s} RESULT {1}={2}' -f (Get-Date), $Name, $Value)
     if ($env:NEXTHINK) { [Nxt]::WriteOutputString($Name, $Value) } else { Write-Output "$Name=$Value" }
 }
 

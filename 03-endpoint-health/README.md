@@ -28,5 +28,9 @@ F --> G
 - Supports -WhatIf for a dry run.
 - A scan can take many minutes; set the Remote Action timeout accordingly.
 
+## Logs
+- Location: `C:\Windows\Temp\EA-Health.log`.
+- Use: see the result and any error on the device when a Remote Action fails.
+
 ## Testing
 Not yet tested. Record OS version, PowerShell version, scenario and result here.

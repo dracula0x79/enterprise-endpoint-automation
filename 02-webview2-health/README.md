@@ -31,5 +31,9 @@ V -- No --> KO([Failed])
 - Detection checks files, not only the registry.
 - Detection and repair are separate, so repair targets affected devices only.
 
+## Logs
+- Location: `C:\Windows\Temp\EA-WebView2Detect.log`, `C:\Windows\Temp\EA-WebView2Repair.log`.
+- Use: see the result and any error on the device when a Remote Action fails.
+
 ## Testing
 Not yet tested. Record OS version, PowerShell version, scenario and result here.

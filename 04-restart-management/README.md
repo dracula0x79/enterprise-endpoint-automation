@@ -25,5 +25,9 @@ D -- No --> F([Postponed])
 - The user decides; nothing is forced.
 - With Fast Startup enabled, a shutdown may not reset the reported uptime.
 
+## Logs
+- Location: `C:\Windows\Temp\EA-Uptime.log`. The restart prompt logs to `%TEMP%\EA-RestartPrompt.log` of the signed-in user.
+- Use: see the result and any error on the device when a Remote Action fails.
+
 ## Testing
 Not yet tested. Record OS version, PowerShell version, scenario and result here.
