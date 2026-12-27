@@ -24,6 +24,8 @@ The code here is a set of generic portfolio versions, written separately from pr
 ## Architecture (Nexthink V6)
 ![Remote Action flow](docs/architecture.svg)
 
+See the full [engineering process](PROCESS.md).
+
 ## Usage
 - Windows PowerShell 5.1, elevated unless the project says otherwise.
 - Scripts that change the system through staging or repair support `-WhatIf`.
